@@ -26,7 +26,7 @@ const Login = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setError('');
+    setError('');   
     setLoading(true);
 
     setTimeout(() => {

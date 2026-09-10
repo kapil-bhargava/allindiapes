@@ -20,6 +20,7 @@ import daulat from "../assets/daulat.jpeg";
 import vivek from "../assets/vivek.jpeg";
 import santosh from "../assets/santosh.jpeg";
 import mukesh from "../assets/mukeshtiwari.jpeg";
+import rajeshwarips from "../assets/rajeshwarips.jpeg";
 
 // ================= TEAM DATA =================
 export const teamMembers = [
@@ -42,8 +43,6 @@ export const teamMembers = [
     phoneDisplay: "+91-9450324690",
     image: kd,
     experience: "25+ वर्ष",
-
-
   },
   {
     id: 3,
@@ -94,7 +93,6 @@ export const teamMembers = [
     phoneDisplay: "+91-8601660660",
     image: liyaqat,
     experience: "15+ वर्ष",
-
   },
   {
     id: 8,
@@ -115,7 +113,6 @@ export const teamMembers = [
     phoneDisplay: "+91-6392543648",
     image: om,
     experience: "14+ वर्ष",
-
   },
   {
     id: 10,
@@ -126,7 +123,6 @@ export const teamMembers = [
     phoneDisplay: "+91-9450324690",
     image: anuradha,
     experience: "12+ वर्ष",
-
   },
   {
     id: 11,
@@ -137,7 +133,6 @@ export const teamMembers = [
     phoneDisplay: "+91-8896001416",
     image: vishal,
     experience: "12+ वर्ष",
-
   },
   {
     id: 12,
@@ -148,7 +143,6 @@ export const teamMembers = [
     phoneDisplay: "+91-9926760022",
     image: raghuram,
     experience: "20+ वर्ष",
-
   },
   {
     id: 13,
@@ -159,7 +153,6 @@ export const teamMembers = [
     phoneDisplay: "91-XXXXXXXXXX",
     image: vivek,
     experience: "20+ वर्ष",
-
   },
   {
     id: 14,
@@ -170,8 +163,6 @@ export const teamMembers = [
     image: daulat,
     phoneDisplay: "+91-7977070242",
     experience: "20+ वर्ष",
-
-
   },
   {
     id: 15,
@@ -192,7 +183,6 @@ export const teamMembers = [
     phoneDisplay: "+91-9452444008",
     image: gurjeet,
     experience: "18+ वर्ष",
-
   },
   {
     id: 17,
@@ -203,9 +193,7 @@ export const teamMembers = [
     phoneDisplay: "+91-9120059782",
     image: ajay,
     experience: "10+ वर्ष",
-
   },
-  
   {
     id: 18,
     name: "श्री संतोष मिश्रा ",
@@ -215,7 +203,6 @@ export const teamMembers = [
     phoneDisplay: "+91-6351512061",
     image: santosh,
     experience: "10+ वर्ष",
-
   },
   {
     id: 19,
@@ -226,6 +213,15 @@ export const teamMembers = [
     phoneDisplay: "+91-XXXXXXXXXX",
     image: mukesh,
     experience: "10+ वर्ष",
-
+  },
+  {
+    id: 20,
+    name: "माननीय श्री राजेश्वर सिंह` IPS",
+    role: "राष्ट्रीय संरक्षक",
+    location: "उत्तर प्रदेश",
+    phone: "+91XXXXXXXXXX",
+    phoneDisplay: "+91-XXXXXXXXXX",
+    image: rajeshwarips,
+    experience: "10+ वर्ष",
   },
 ];
