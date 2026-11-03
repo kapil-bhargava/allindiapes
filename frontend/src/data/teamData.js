@@ -1,7 +1,8 @@
 // src/data/teamData.js
 
 // ================= IMAGE IMPORTS =================
-import kd from "../assets/kd.jpeg";
+import kd from "../assets/kd2.jpeg";
+// import kd from "../assets/kd.jpeg";
 import dinesh from "../assets/dinesh.jpeg";
 import gulrej from "../assets/gulrej.jpeg";
 import dineshtripathi from "../assets/dineshtripathi.jpeg";
@@ -21,6 +22,7 @@ import vivek from "../assets/vivek.jpeg";
 import santosh from "../assets/santosh.jpeg";
 import mukesh from "../assets/mukeshtiwari.jpeg";
 import rajeshwarips from "../assets/rajeshwarips.jpeg";
+import dineshshakti from "../assets/dineshshakti.jpeg";
 
 // ================= TEAM DATA =================
 export const teamMembers = [
@@ -224,4 +226,14 @@ export const teamMembers = [
     image: rajeshwarips,
     experience: "10+ वर्ष",
   },
+  {
+    id: 21,
+    name: "डा0 दिनेश शक्ति त्रिखा",
+    role: "राष्ट्रीय महामंत्री",
+    location: "उत्तराखंड ",
+    phone: "+91XXXXXXXXXX",
+    phoneDisplay: "+91-XXXXXXXXXX",
+    image: dineshshakti,
+    experience: "10+ वर्ष",
+  }
 ];

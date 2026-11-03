@@ -16,6 +16,24 @@ import pic15 from "../assets/activities/pic15.jpeg";
 import pic16 from "../assets/activities/pic16.jpeg";
 import pic17 from "../assets/activities/pic17.jpeg";
 import pic18 from "../assets/activities/pic18.jpeg";
+import pic19 from "../assets/activities/pic19.jpeg";
+import pic20 from "../assets/activities/pic20.jpeg";
+import pic21 from "../assets/activities/pic21.jpeg";
+import pic22 from "../assets/activities/pic22.jpeg";
+import pic23 from "../assets/activities/pic23.jpeg";
+import pic24 from "../assets/activities/pic24.jpeg";
+import pic25 from "../assets/activities/pic25.jpeg";
+import pic26 from "../assets/activities/pic26.jpeg";
+import pic27 from "../assets/activities/pic27.jpeg";
+import pic28 from "../assets/activities/pic28.jpeg";
+import pic29 from "../assets/activities/pic29.jpeg";
+import pic30 from "../assets/activities/pic30.jpeg";
+import pic31 from "../assets/activities/pic31.jpeg";
+import pic32 from "../assets/activities/pic32.jpeg";
+import pic33 from "../assets/activities/pic33.jpeg";
+import pic34 from "../assets/activities/pic34.jpeg";
+import pic35 from "../assets/activities/pic35.jpeg";
+
 import { Calendar } from "lucide-react";
 const activitiesData = [
   {
@@ -233,7 +251,223 @@ const activitiesData = [
     views: 740,
     likes: 45,
     location: "हैदराबाद, तेलंगाना"
-  }
+  },
+  {
+  id: 18,
+  title: '',
+  description: '',
+  image: pic18,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 19,
+  title: '',
+  description: '',
+  image: pic19,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 20,
+  title: '',
+  description: '',
+  image: pic20,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 21,
+  title: '',
+  description: '',
+  image: pic21,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 22,
+  title: '',
+  description: '',
+  image: pic22,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 23,
+  title: '',
+  description: '',
+  image: pic23,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 24,
+  title: '',
+  description: '',
+  image: pic24,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 25,
+  title: '',
+  description: '',
+  image: pic25,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 26,
+  title: '',
+  description: '',
+  image: pic26,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 27,
+  title: '',
+  description: '',
+  image: pic27,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 28,
+  title: '',
+  description: '',
+  image: pic28,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 29,
+  title: '',
+  description: '',
+  image: pic29,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 30,
+  title: '',
+  description: '',
+  image: pic30,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 31,
+  title: '',
+  description: '',
+  image: pic31,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 32,
+  title: '',
+  description: '',
+  image: pic32,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 33,
+  title: '',
+  description: '',
+  image: pic33,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 34,
+  title: '',
+  description: '',
+  image: pic34,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+},
+{
+  id: 35,
+  title: '',
+  description: '',
+  image: pic35,
+  date: '',
+  category: '',
+  readTime: '',
+  views: '',
+  likes: '',
+  location: ''
+}
 
 ];
 

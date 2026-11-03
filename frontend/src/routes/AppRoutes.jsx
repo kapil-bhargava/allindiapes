@@ -23,6 +23,7 @@ import Members from "../pages/admin/Members";
 import Dashboard from "../pages/admin/Dashboard";
 import Events from "../pages/admin/Events";
 import Login from "../pages/admin/Login";
+import MyPage from "../pages/MyPage";
 
 const AppRoutes = () => {
   return (
@@ -50,6 +51,7 @@ const AppRoutes = () => {
           {/* Public routes */}
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/mypage" element={<MyPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/members" element={<FullTeamPage />} />
