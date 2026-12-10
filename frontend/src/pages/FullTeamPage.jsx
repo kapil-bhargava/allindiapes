@@ -1,301 +1,158 @@
-import React from "react";
+// pages/FullTeamPage.jsx
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, MapPin, Briefcase } from "lucide-react";
-
-// Import images (create these images in your assets folder)
-// import kd from '../assets/kd.jpeg';
-// import dinesh from '../assets/dinesh.jpeg';
-// import gulrej from '../assets/gulrej.jpeg';
-// import dineshtripathi from '../assets/dineshtripathi.jpeg';
-// import nishith from '../assets/nishith.jpeg';
-// import rup from '../assets/rupkishor.jpeg';
-// import om from '../assets/omprakash.jpeg';
-// import liyaqat from '../assets/liyakat.jpeg';
-// import raghuram from '../assets/raghuram.jpeg';
-// import vishal from '../assets/vishalkumar.jpeg';
-// import ashwani from '../assets/ashvanikumar.jpeg';
-// import anuradha from '../assets/anuradha.jpeg';
-// import mukul from '../assets/mukul.jpeg';
-// import gurjeet from '../assets/gurujeet.jpeg';
-// import ajay from '../assets/ajaykumar.jpeg';
-// import daulat from '../assets/daulat.jpeg';
+import { ArrowLeft, ChevronRight, Search, X, UserX } from "lucide-react";
 import { teamMembers } from "../data/teamData";
+import TeamCard from "../components/TeamCard";
+import Reveal from "../components/Reveal";
 
-// ================= COMPLETE TEAM MEMBERS DATA =================
-// const teamMembers = [
-//   // Original 4 members
-//   {
-//     id: 1,
-//     name: "दिनेश कुमार दीक्षित",
-//     role: "संस्थापक",
-//     location: "कमलानगर कमलाबाद बढ़ौली छठामील, लखनऊ",
-//     phone: "+919807626031",
-//     phoneDisplay: "9807626031",
-//     image: dinesh,
-//     experience: "20 वर्ष"
-//   },
-//   {
-//     id: 2,
-//     name: "गुरजीत सिंह",
-//     role: "अध्यक्ष",
-//     location: "लखनऊ",
-//     phone: "+919452444008",
-//     phoneDisplay: "9452444008",
-//     image: gurjeet,
-//     experience: "18+ वर्ष"
-//   },
-//   {
-//     id: 3,
-//     name: "गुलरेज लारी",
-//     role: "राष्ट्रीय उपाध्यक्ष",
-//     location: "त्रिवेणी नगर, लखनऊ",
-//     phone: "+919628976677",
-//     phoneDisplay: "9628976677",
-//     image: gulrej,
-//     experience: "20 वर्ष"
-//   },
-//   {
-//     id: 4,
-//     name: "दिनेश त्रिपाठी",
-//     role: "राष्ट्रीय महामंत्री",
-//     location: "लखीमपुर खीरी",
-//     phone: "+919838018453",
-//     phoneDisplay: "9838018453",
-//     image: dineshtripathi,
-//     experience: "15 वर्ष"
-//   },
-//   // New team members
-//   {
-//     id: 5,
-//     name: "के.डी. सिंह",
-//     role: "चेयरमैन, राष्ट्रीय अध्यक्ष",
-//     location: "बृजनगर कालोनी, जानकीपूरम, लखनऊ",
-//     phone: "+919450324690",
-//     phoneDisplay: "9450324690",
-//     image: kd,
-//     experience: "25+ वर्ष"
+export default function FullTeamPage() {
+  const [query, setQuery] = useState("");
 
-//   },
-//   {
-//     id: 6,
-//     name: "रुप किशोर मालपानी",
-//     role: "राष्ट्रीय मंत्री",
-//     location: "महाराष्ट्र",
-//     phone: "+919320141114",
-//     phoneDisplay: "9320141114",
-//     image: rup,
-//     experience: "16+ वर्ष"
-//   },
-//   {
-//     id: 7,
-//     name: "ओम प्रकाश उदैनिया",
-//     role: "राष्ट्रीय मीडिया प्रभारी",
-//     location: "जालौन, उत्तर प्रदेश",
-//     phone: "+916392543648",
-//     phoneDisplay: "6392543648",
-//     image: om,
-//     experience: "14+ वर्ष"
-//   },
-//   {
-//     id: 8,
-//     name: "लियाकत अली",
-//     role: "राष्ट्रीय सचिव",
-//     location: "जनपद जौनपुर, उत्तर प्रदेश",
-//     phone: "+918601660660",
-//     phoneDisplay: "8601660660",
-//     image: liyaqat,
-//     experience: "15+ वर्ष"
-//   },
-//   {
-//     id: 9,
-//     name: "रघुराम सिंदूर",
-//     role: "राष्ट्रीय कानूनी सलाहकार",
-//     location: "छत्तीसगढ़",
-//     phone: "+919926760022",
-//     phoneDisplay: "9926760022",
-//     image: raghuram,
-//     experience: "20+ वर्ष"
-//   },
-//   {
-//     id: 10,
-//     name: "विशाल कुमार सिंह (एड)",
-//     role: "राष्ट्रीय विधिक सलाहकार",
-//     location: "लखनऊ",
-//     phone: "+918896001416",
-//     phoneDisplay: "8896001416",
-//     image: vishal,
-//     experience: "12+ वर्ष"
-//   },
-//   {
-//     id: 11,
-//     name: "अश्वनी कुमार",
-//     role: "राष्ट्रीय कार्यकारिणी सदस्य",
-//     location: "हरियाणा",
-//     phone: "+919991190023",
-//     phoneDisplay: "9991190023",
-//     image: ashwani,
-//     experience: "15+ वर्ष"
-//   },
-//   {
-//     id: 12,
-//     name: "अनुराधा सिंह",
-//     role: "राष्ट्रीय कोषाध्यक्ष",
-//     location: "लखनऊ",
-//     phone: "+919450324690",
-//     phoneDisplay: "9450324690",
-//     image: anuradha,
-//     experience: "12+ वर्ष"
-//   },
-//   {
-//     id: 13,
-//     name: "मुकुल मिश्रा",
-//     role: "राष्ट्रीय प्रवक्ता",
-//     location: "बिहार",
-//     phone: "+917880561285",
-//     phoneDisplay: "7880561285",
-//     image: mukul,
-//     experience: "14+ वर्ष"
-//   },
-//   {
-//     id: 14,
-//     name: "निशीथ भटनागर",
-//     role: "राष्ट्रीय संगठन मंत्री",
-//     location: "सूरज, गुजरात",
-//     phone: "+919909910029",
-//     phoneDisplay: "9909910029",
-//     image: nishith,
-//     experience: "18+ वर्ष"
-//   },
-//   {
-//     id: 15,
-//     name: "अजय कुमार",
-//     role: "सचिव",
-//     location: "लखनऊ",
-//     phone: "+919120059782",
-//     phoneDisplay: "9120059782",
-//     image: ajay,
-//     experience: "10+ वर्ष"
-//   },
-//   {
-//     id: 16,
-//     name: "डॉ. दौलत पालीवाल",
-//     role: "राष्ट्रीय कार्यकारिणी सदस्य",
-//     location: "महाराष्ट्र",
-//     phone: "+917977070242",
-//     phoneDisplay: "7977070242",
-//     image: daulat,
-//     experience: "20+ वर्ष"
-//   }
-// ];
+  // Search by name, role or location
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return teamMembers;
+    return teamMembers.filter((m) =>
+      [m.name, m.role, m.location].some((field) => field?.toLowerCase().includes(q))
+    );
+  }, [query]);
 
-// ================= PROFESSIONAL TEAM CARD COMPONENT =================
-const ProfessionalTeamCard = ({ member }) => {
   return (
-    <div className="group relative bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1">
-      {/* Top Gradient Border */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-500 via-red-600 to-red-500 z-10"></div>
+    <div className="min-h-screen bg-gray-50">
+      {/* Entrance animation for the header */}
+      <style>{`
+        @keyframes aipes-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+        .aipes-rise { opacity: 0; animation: aipes-rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+        @media (prefers-reduced-motion: reduce) { .aipes-rise { opacity: 1; animation: none; } }
+      `}</style>
 
-      {/* Portrait Image Section */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-gray-100 to-gray-200">
-        <img
-          src={member.image}
-          alt={member.name}
-          className={`w-full h-72 object-cover object-top group-hover:scale-105 transition duration-500 ${member.id === 10 ? 'blur-xl' : ''}`}
+      {/* ================= PAGE HEADER (matches the home hero) ================= */}
+      <section className="relative isolate overflow-hidden bg-[#2b0606] text-white">
+        <div className="absolute inset-0 -z-30 bg-gradient-to-br from-[#2b0606] via-red-900 to-red-700" />
+        <div className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_top_right,rgba(248,113,113,0.40),transparent_55%)]" />
+        <div
+          className="absolute inset-0 -z-20 opacity-[0.06]"
+          style={{
+            backgroundImage: "linear-gradient(to right, white 1px, transparent 1px)",
+            backgroundSize: "80px 100%",
+          }}
         />
 
-        {/* Experience Badge (Optional - commented out as in original) */}
-        {/* <div className="absolute top-3 right-3">
-          <div className="flex items-center gap-1 bg-red-600/95 backdrop-blur-sm text-white px-3 py-1.5 rounded-full shadow-lg">
-            <Briefcase size={12} className="text-yellow-300" />
-            <span className="text-xs font-semibold">{member.experience}</span>
+        <div className="mx-auto max-w-7xl px-5 pb-28 pt-8 sm:px-6 sm:pb-32 sm:pt-10 lg:px-8 lg:pb-36">
+          {/* Breadcrumb */}
+          <nav className="aipes-rise flex items-center gap-1.5 text-sm text-red-100/80" aria-label="Breadcrumb">
+            <Link to="/" className="transition hover:text-white">होम</Link>
+            <ChevronRight className="h-4 w-4" />
+            <span className="font-medium text-white">सदस्य</span>
+          </nav>
+
+          <div className="mt-8 max-w-3xl md:mt-12">
+            <h1
+              className="aipes-rise text-3xl font-extrabold leading-[1.3] tracking-tight sm:text-5xl lg:text-6xl"
+              style={{ animationDelay: "100ms" }}
+            >
+              राष्ट्रीय पदाधिकारी
+              <span className="mt-2 block">
+                <span className="inline-block -rotate-1 rounded-xl bg-white px-3 pb-1 text-red-700 shadow-2xl shadow-black/30 sm:px-4">
+                  व सदस्य
+                </span>
+              </span>
+            </h1>
+            <p
+              className="aipes-rise mt-6 max-w-xl border-l-4 border-red-400 pl-4 text-base leading-relaxed text-white/85 sm:text-lg"
+              style={{ animationDelay: "220ms" }}
+            >
+              ऑल इंडिया पत्रकार एकता संघ के सभी पदाधिकारी एवं सदस्य
+            </p>
           </div>
-        </div> */}
-
-        {/* Semi-transparent Overlay for Name */}
-        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4">
-          <h3 className="text-white font-bold text-xl">{member.name}</h3>
-          <p className="text-red-300 text-sm font-medium">{member.role}</p>
-        </div>
-      </div>
-
-      {/* Card Content */}
-      <div className="p-5">
-        {/* Location Section */}
-        <div className="flex items-start gap-2 mb-4">
-          <MapPin size="18" className="text-red-500 mt-0.5 flex-shrink-0" />
-          <p className="text-gray-600 text-sm leading-relaxed">{member.location}</p>
         </div>
 
-        {/* Phone Section with Direct Call Link */}
-        <div className="flex items-center justify-between bg-gray-50 p-3 rounded-xl mb-2">
-          <div className="flex items-center gap-2">
-            <Phone size="18" className="text-red-500" />
-            <span className="text-gray-700 text-sm font-medium">{member.phoneDisplay}</span>
-          </div>
+        {/* Angled cut */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-12 bg-gray-50 sm:h-16 lg:h-20"
+          style={{ clipPath: "polygon(0 100%, 100% 0, 100% 100%)" }}
+        />
+      </section>
 
-          {/* Mobile Calling Button */}
-          <a
-            href={`tel:${member.phone}`}
-            className="bg-green-500 hover:bg-green-600 text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition shadow-md"
-          >
-            <Phone size="12" />
-            कॉल करें
-          </a>
-        </div>
-
-        {/* Quick Action Note */}
-        <p className="text-xs text-gray-400 text-center mt-3">
-          📞 मोबाइल से सीधे कॉल करने के लिए क्लिक करें
-        </p>
-      </div>
-    </div>
-  );
-};
-
-// ================= MAIN FULL TEAM PAGE COMPONENT =================
-export default function FullTeamPage() {
-  return (
-    <div className="bg-gradient-to-b from-gray-50 to-white min-h-screen">
-
-      {/* Page Header */}
-      <div className="bg-gradient-to-r from-red-700 via-red-600 to-red-500 text-white py-12 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold mb-3">राष्ट्रीय पदाधिकारी व सदस्य</h1>
-          <div className="w-20 h-1 bg-yellow-400 mx-auto rounded-full mb-4"></div>
-          <p className="text-red-100 max-w-2xl mx-auto">
-            ऑल इंडिया पत्रकार एकता संघ के सभी पदाधिकारी एवं सदस्य
+      {/* ================= SEARCH BAR (overlaps the header) ================= */}
+      <div className=" hidden relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:-mt-20 sm:px-6 lg:px-8">
+        <div
+          className="aipes-rise flex flex-col gap-3 rounded-2xl bg-white p-3 shadow-xl shadow-red-950/10 ring-1 ring-gray-200 sm:flex-row sm:items-center sm:p-4"
+          style={{ animationDelay: "340ms" }}
+        >
+          <label className="relative flex-1">
+            <span className="sr-only">सदस्य खोजें</span>
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="नाम, पद या स्थान से खोजें…"
+              className="w-full rounded-xl border border-gray-200 bg-gray-50 py-3 pl-12 pr-11 text-base text-gray-800 placeholder:text-gray-400 transition focus:border-red-400 focus:bg-white focus:outline-none focus:ring-4 focus:ring-red-100"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="खोज साफ़ करें"
+                className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </label>
+          <p className="shrink-0 px-2 text-center text-sm text-gray-500 sm:text-right">
+            📱 कॉल करने के लिए नंबर पर टैप करें
           </p>
-          {/* <p className="text-red-200 text-sm mt-2">
-            कुल सदस्य: {teamMembers.length} | पूरे भारत में सक्रिय
-          </p> */}
         </div>
       </div>
 
-      {/* Team Grid - Responsive Cards */}
-      <div className="max-w-7xl mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {teamMembers.map((member) => (
-            <ProfessionalTeamCard key={member.id} member={member} />
-          ))}
-        </div>
+      {/* ================= TEAM GRID ================= */}
+      <section className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 md:pb-20 lg:px-8">
+        {query && (
+          <p className="mb-6 text-sm text-gray-600" aria-live="polite">
+            <span className="font-semibold text-red-600">{filtered.length}</span> परिणाम “{query}” के लिए
+          </p>
+        )}
 
-        {/* Back to Home Button */}
-        <div className="text-center mt-12">
+        {filtered.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filtered.map((member, i) => (
+              <Reveal key={member.id} delay={(i % 4) * 90} className="h-full">
+                <TeamCard member={member} />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <div className="mx-auto max-w-md rounded-2xl bg-white p-10 text-center ring-1 ring-gray-200">
+            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+              <UserX className="h-7 w-7" />
+            </span>
+            <p className="font-semibold text-gray-900">कोई सदस्य नहीं मिला</p>
+            <p className="mt-1 text-sm text-gray-500">कृपया कोई दूसरा नाम या स्थान खोजें।</p>
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="mt-5 rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
+            >
+              सभी सदस्य दिखाएं
+            </button>
+          </div>
+        )}
+
+        {/* Back to home */}
+        <div className="mt-12 text-center md:mt-16">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 border-2 border-red-500 text-red-600 px-8 py-3 rounded-full font-semibold hover:bg-red-600 hover:text-white transition-all duration-300 shadow-md hover:shadow-lg group"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-red-600 px-8 py-3 font-semibold text-red-600 transition-all duration-300 hover:bg-red-600 hover:text-white hover:shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-red-200 sm:w-auto"
           >
-            <span className="group-hover:-translate-x-1 transition">←</span>
-            <span>होम पेज पर वापस जाएं</span>
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            होम पेज पर वापस जाएं
           </Link>
         </div>
-      </div>
-
-      {/* Footer Note */}
-      <div className="text-center pb-8 text-xs text-gray-400 border-t border-gray-200 pt-6">
-        <p>📱 मोबाइल नंबर पर क्लिक करके सीधे कॉल करें | Click on call button to connect instantly</p>
-        <p className="mt-1">© 2024 ऑल इंडिया पत्रकार एकता संघ | सर्वाधिकार सुरक्षित</p>
-      </div>
+      </section>
     </div>
   );
 }
